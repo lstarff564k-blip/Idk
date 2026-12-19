@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dude Wall</title>
+<meta name="claude:search" content="A plain white wall where you add and customize little white dudes with two dot eyes and no mouth. Name each one, give the name a gold, diamond, rainbow or fire effect, add hair, hats, shirts, pants, swords or guns, and stand them on podiums. A counter at the top shows how many dudes are on the wall. Cartoon character creator, paper-doll style.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--sheet:#f4f4f2;--sheet-ink:#1c1c1c;--chip:#fff;--line:#d8d8d3;--accent:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sheet:#242424;--sheet-ink:#f1f1f1;--chip:#353535;--line:#4a4a4a;--accent:#6b9bff}}
+:root[data-theme="dark"]{--sheet:#242424;--sheet-ink:#f1f1f1;--chip:#353535;--line:#4a4a4a;--accent:#6b9bff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:#1c1c1c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#fff}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #eee}
+#count{font-size:24px;font-weight:800;letter-spacing:-.5px}
+#add{width:46px;height:46px;border-radius:50%;border:0;background:#1c1c1c;color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;align-content:flex-start;gap:26px 6px;padding:26px 8px 70px;min-height:calc(100vh - 90px);background:linear-gradient(to top,#ece8e1 0 34px,#d4cec4 34px 36px,transparent 36px)}
+body.open .wall{padding-bottom:50vh}
+.empty{margin:28vh auto 0;text-align:center;color:#999;font-size:18px;line-height:1.5}
+.card{width:122px;display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:14px;padding:6px 0 8px;scroll-margin-top:84px;-webkit-tap-highlight-color:transparent}
+.card.sel{background:rgba(37,99,235,.07);outline:2px dashed rgba(37,99,235,.45)}
+.fig{position:relative}
+.fig svg{width:96px;height:auto;display:block;overflow:visible}
+.card:not(.hp) .fig::after{content:"";position:absolute;left:18%;right:18%;bottom:-3px;height:6px;border-radius:50%;background:rgba(0,0,0,.12)}
+.pod{width:112px;margin-top:-1px;border-radius:7px 7px 0 0;border-top:5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-weight:900;font-size:26px;color:rgba(0,0,0,.35)}
+.p-gold{height:66px;background:linear-gradient(#ffe27a,#d8a31a)}
+.p-silver{height:48px;background:linear-gradient(#f1f3f5,#aeb6bf)}
+.p-bronze{height:34px;background:linear-gradient(#e3a46c,#a5642d)}
+.p-wooden{height:40px;background:repeating-linear-gradient(90deg,#a9743f 0 18px,#8d5d2f 18px 20px);border-top-color:#c99560}
+.p-neon{height:46px;background:#14141f;border:2px solid #0ff;box-shadow:0 0 12px #0ff;color:#f0f}
+.p-marble{height:54px;background:linear-gradient(135deg,#fafafa,#d9dbe0 40%,#f3f3f5 55%,#c9ccd3);color:rgba(0,0,0,.25)}
+.p-diamond{height:58px;background:linear-gradient(135deg,#b9f2ff,#4fc3f7 45%,#e1fbff 60%,#29b6f6);color:#fff;text-shadow:0 0 6px #08f;animation:tw 2s infinite}
+.name{margin-top:7px;font-weight:800;font-size:15px;line-height:1.2;text-align:center;max-width:116px;word-break:break-word;min-height:1.2em}
+.n-gold,.n-diamond,.n-rainbow,.n-fire{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:200% 100%;animation:sh 3s linear infinite}
+.n-gold{background-image:linear-gradient(90deg,#8a5a00,#ffd21a,#fff1a8,#d99a00,#8a5a00);filter:drop-shadow(0 1px 0 rgba(110,70,0,.45))}
+.n-diamond{background-image:linear-gradient(90deg,#0a84ff,#b8f1ff,#0066d6,#6fdcff,#0a84ff);filter:drop-shadow(0 0 3px rgba(0,170,255,.7))}
+.n-diamond::after{content:" ✦"}
+.n-rainbow{background-image:linear-gradient(90deg,#f33,#fa0,#fe0,#3c3,#09f,#93f,#f33)}
+.n-fire{background-image:linear-gradient(90deg,#e53900,#ff9100,#ffd400,#ff9100,#e53900);filter:drop-shadow(0 0 3px rgba(255,100,0,.6))}
+@keyframes sh{to{background-position:200% 0}}
+@keyframes tw{50%{filter:brightness(1.25)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:46vh;overflow-y:auto;background:var(--sheet);color:var(--sheet-ink);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.shtop{display:flex;gap:8px;align-items:center}
+#tabs{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:8px 12px;border-radius:999px;font-weight:600;white-space:nowrap;opacity:.65}
+.tab.on{background:var(--chip);opacity:1;box-shadow:0 0 0 1.5px var(--line)}
+#done{border:0;background:var(--accent);color:#fff;font-weight:700;padding:9px 16px;border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.chip.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.chip span{font-weight:800}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);padding:0}
+.sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#nm{box-sizing:border-box;width:100%;margin-top:12px;padding:12px 14px;font:700 18px system-ui,sans-serif;border:1.5px solid var(--line);border-radius:12px;background:var(--chip);color:var(--sheet-ink)}
+.del{margin-top:12px;border:1.5px solid #d33;background:none;color:#d33;border-radius:12px;padding:10px 14px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div id="count">0 dudes</div><button id="add" aria-label="Add a dude">+</button></header>
+<main class="wall" id="wall"></main>
+<section class="sheet" id="sheet" hidden>
+  <div class="shtop"><div id="tabs"></div><button id="done">Done</button></div>
+  <div id="panel"></div>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const O='#111',o=`stroke="${O}" stroke-width="2.6" stroke-linejoin="round"`;
+const PAL=['#1b1b1b','#6d4c41','#e6b84a','#d84315','#e91e63','#7e57c2','#1e88e5','#43a047','#9e9e9e','#f7f7f7'];
+const OPT={hair:['none','short','spiky','long','mohawk','afro','bun'],hat:['none','cap','top hat','crown','beanie','cowboy','wizard'],shirt:['none','tee','long sleeve','stripes','hoodie','suit'],pants:['none','long','shorts'],weapon:['none','pistol','rifle','sword','katana'],effect:['plain','gold','diamond','rainbow','fire'],podium:['none','gold','silver','bronze','wooden','neon','marble','diamond']};
+const TABS=[['name','Name'],['effect','Effect'],['hair','Hair'],['hat','Hat'],['shirt','Shirt'],['pants','Pants'],['weapon','Weapon'],['podium','Podium']];
+const COL=['hair','hat','shirt','pants'];
+let dudes=[],sel=null,tab='name',armed=false;
+try{dudes=JSON.parse(localStorage.getItem('dudewall')||'[]');if(!Array.isArray(dudes))dudes=[]}catch(e){dudes=[]}
+const save=()=>{try{localStorage.setItem('dudewall',JSON.stringify(dudes))}catch(e){}};
+const cur=()=>dudes.find(d=>d.id===sel);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const rc=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const L=(a,b,c,d,col,w)=>`<g stroke-linecap="round"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${O}" stroke-width="${w+4.4}"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/></g>`;
+const P=(a,b,t)=>a+(b-a)*t;
+const HATS={
+ cap:c=>`<path d="M26 32A24 20 0 0 1 74 32Z" fill="${c}" ${o}/><path d="M48 28H84Q86 33 80 33H48Z" fill="${c}" ${o}/>`,
+ 'top hat':c=>rc(36,-14,28,34,3,c)+rc(36,9,28,6,0,'rgba(0,0,0,.35)')+`<ellipse cx="50" cy="20" rx="29" ry="5" fill="${c}" ${o}/>`,
+ crown:c=>`<path d="M30 22L28 0L40 11L50 -4L60 11L72 0L70 22Z" fill="${c}" ${o}/><circle cx="50" cy="14" r="3" fill="#e53935"/>`,
+ beanie:c=>`<path d="M26 28A24 22 0 0 1 74 28Z" fill="${c}" ${o}/>`+rc(25,24,50,8,3,c)+`<circle cx="50" cy="5" r="6" fill="${c}" ${o}/>`,
+ cowboy:c=>`<path d="M34 22Q32 0 50 3Q68 0 66 22Z" fill="${c}" ${o}/><ellipse cx="50" cy="22" rx="38" ry="6" fill="${c}" ${o}/>`,
+ wizard:c=>`<path d="M30 22Q46 -2 52 -22Q64 -4 70 22Z" fill="${c}" ${o}/><ellipse cx="50" cy="22" rx="33" ry="6" fill="${c}" ${o}/>`
+};
+const GUNS={
+ pistol:`<rect x="-2" y="-9" width="22" height="7" rx="1.5" fill="#455a64"/><rect x="-2" y="-4" width="7" height="15" rx="2" fill="#263238"/>`,
+ rifle:`<rect x="-16" y="-8" width="20" height="8" rx="2" fill="#5d4037"/><rect x="2" y="-8" width="32" height="5" rx="1.5" fill="#37474f"/><rect x="34" y="-7" width="10" height="3" fill="#263238"/><rect x="12" y="-3" width="6" height="12" rx="1.5" fill="#263238"/>`,
+ sword:`<polygon points="-3,-6 -3,-52 0,-60 3,-52 3,-6" fill="#cfd8dc" stroke="#78909c" stroke-width="1.4"/><rect x="-9" y="-6" width="18" height="4" rx="1.5" fill="#d4a017"/><rect x="-2" y="-2" width="4" height="13" rx="1.5" fill="#5d4037"/>`,
+ katana:`<g transform="rotate(25)"><path d="M-2 -6L-2 -66Q3 -64 3 -58L2 -6Z" fill="#e3eaee" stroke="#78909c" stroke-width="1.2"/><circle cx="0" cy="-4" r="5" fill="#222"/><rect x="-2.5" y="0" width="5" height="17" rx="1.5" fill="#b71c1c"/></g>`
+};
+function figureOld(d){
+ const hc=d.hairC;let back='',front='';
+ const fringe=`<path d="M26 38A24 24 0 0 1 74 38Q70 26 50 27Q30 26 26 38Z" fill="${hc}" ${o}/>`;
+ if(d.hair==='afro')back=`<circle cx="50" cy="30" r="34" fill="${hc}" ${o}/>`;
+ if(d.hair==='long')back=rc(21,22,58,54,18,hc);
+ if(d.hair==='short'||d.hair==='long')front=fringe;
+ if(d.hair==='bun')front=fringe+`<circle cx="50" cy="9" r="9" fill="${hc}" ${o}/>`;
+ if(d.hair==='spiky')front=`<path d="M26 36L28 14L38 24L44 8L52 22L60 8L64 24L74 14L74 36Q70 26 50 27Q30 26 26 36Z" fill="${hc}" ${o}/>`;
+ if(d.hair==='mohawk')front=`<path d="M43 17L44 3L48 11L50 1L52 11L56 3L57 17Z" fill="${hc}" ${o}/>`;
+ let pants='';
+ if(d.pants!=='none'){const h=d.pants==='shorts'?24:46,c=d.pantsC;pants=rc(36,104,12,h,3,c)+rc(52,104,12,h,3,c)+rc(34,100,32,14,4,c)}
+ let sl='',sh='';
+ if(d.shirt!=='none'){
+  const c=d.shirtC,t=(d.shirt==='tee'||d.shirt==='stripes')?.42:.95;
+  sl=L(36,70,P(36,24,t),P(70,102,t),c,9)+L(64,70,P(64,78,t),P(70,100,t),c,9);
+  sh=rc(34,62,32,46,9,c);
+  if(d.shirt==='stripes')[70,80,90,100].forEach(y=>sh+=`<rect x="38" y="${y}" width="24" height="4" fill="#fff" opacity=".55"/>`);
+  if(d.shirt==='hoodie')sh=`<ellipse cx="50" cy="64" rx="17" ry="7" fill="${c}" ${o}/>`+sh+`<rect x="40" y="92" width="20" height="10" rx="3" fill="none" ${o} opacity=".5"/>`;
+  if(d.shirt==='suit')sh+=`<path d="M43 62L50 82L57 62Z" fill="#fff" ${o}/><path d="M50 70L47 77L50 98L53 77Z" fill="#c62828"/>`;
+ }
+ const hat=HATS[d.hat]?HATS[d.hat](d.hatC):'';
+ const wp=GUNS[d.weapon]?`<g transform="translate(78 100)">${GUNS[d.weapon]}</g>`:'';
+ return `<svg viewBox="-12 -24 124 182" xmlns="http://www.w3.org/2000/svg">${back}${rc(36,104,12,54,6,'#fff')}${rc(52,104,12,54,6,'#fff')}${L(36,70,24,102,'#fff',7)}${L(64,70,78,100,'#fff',7)}${rc(34,62,32,50,12,'#fff')}${pants}${sl}${sh}<circle cx="50" cy="38" r="24" fill="#fff" ${o}/>${front}${hat}<circle cx="42" cy="38" r="3.3" fill="#111"/><circle cx="58" cy="38" r="3.3" fill="#111"/>${wp}</svg>`;
+}
+const o2='stroke="#111" stroke-width="2.2" stroke-linejoin="round"',wo='stroke="#111" stroke-width="1.4" stroke-linejoin="round"';
+const BODY='M41 58C30 60 21 66 19 80C18 92 21 102 31 108C32 122 26 138 25 149C25 160 45 160 45 150C46 140 49 126 49 114L51 114C51 126 54 140 55 150C55 160 75 160 75 150C74 138 68 122 69 108C79 102 82 92 81 80C79 66 70 60 59 58Z';
+const WEAP={
+ pistol:['rotate(-6)',`<g transform="translate(4 -8)"><path d="M-8 -3H3L2 3L-1 17H-10L-9 3Z" fill="#262b30" ${wo}/><path d="M-8 -11H25L27 -9V-3H-8Z" fill="#46505a" ${wo}/><path d="M-6 -9.4H23" stroke="#9fadb7" stroke-width="1.2"/><path d="M-5 -10V-4M-3 -10V-4M-1 -10V-4" stroke="#1d2227" stroke-width="1"/><rect x="-7" y="-13.5" width="3" height="2.5" fill="#111"/><rect x="22" y="-13.5" width="2.6" height="2.5" fill="#111"/><path d="M4 -3V6H12Q15 6 15 3V-3" fill="none" ${wo}/><rect x="7" y="0" width="1.8" height="4.5" fill="#111"/></g>`],
+ rifle:['rotate(-24) scale(.66)',`<g transform="translate(2 -8)"><path d="M-6 2H2L1 15H-6Z" fill="#6a4226" ${wo}/><path d="M-40 -7L-14 -8V1L-20 8L-40 7Z" fill="#8a5530" ${wo}/><path d="M-38 -5L-16 -6" stroke="#b27a4a" stroke-width="1.2"/><path d="M8 1H18Q24 12 23 24H15Q15 12 8 1Z" fill="#2b3238" ${wo}/><rect x="-14" y="-10" width="30" height="11" rx="1.5" fill="#39424a" ${wo}/><path d="M-12 -8H14" stroke="#7d8b95" stroke-width="1.2"/><rect x="16" y="-9" width="27" height="10" rx="2" fill="#8a5530" ${wo}/><rect x="16" y="-13" width="27" height="3" fill="#2a3036" ${wo}/><rect x="43" y="-7" width="26" height="4.5" fill="#20262b" ${wo}/><rect x="62" y="-12" width="3" height="6" fill="#111"/><rect x="69" y="-8" width="5" height="6.5" fill="#111"/><path d="M0 2V9H9" fill="none" ${wo}/></g>`],
+ sword:['rotate(12)',`<g transform="translate(0 -2)"><path d="M-4 -10V-54L0 -64L4 -54V-10Z" fill="#d5dce2"/><path d="M-4 -10V-54L0 -64V-10Z" fill="#9eaab3"/><path d="M-4 -10V-54L0 -64L4 -54V-10Z" fill="none" ${wo}/><rect x="-13" y="-11" width="26" height="5" rx="2.2" fill="#c9a227" ${wo}/><rect x="-2.8" y="-6" width="5.6" height="15" fill="#5a3a22" ${wo}/><path d="M-2.8 -2H2.8M-2.8 2H2.8M-2.8 6H2.8" stroke="#2b1a0e" stroke-width="1"/><circle cx="0" cy="11.5" r="3.8" fill="#c9a227" ${wo}/></g>`],
+ katana:['rotate(20)',`<g transform="translate(0 -4)"><path d="M-3 -9Q-5 -46 8 -80Q5 -42 3 -9Z" fill="#dfe5e9" ${wo}/><path d="M-3 -9Q-5 -46 8 -80" fill="none" stroke="#8793a0" stroke-width="2"/><path d="M1 -12Q2 -34 6 -66" fill="none" stroke="#fff" stroke-width="1"/><ellipse cx="0" cy="-8" rx="7" ry="2.6" fill="#1c1c1c" stroke="#c9a227" stroke-width="1.2"/><rect x="-3" y="-6" width="6" height="22" rx="2" fill="#8e1b1b" ${wo}/><path d="M-3 -2L3 2M3 -2L-3 2M-3 6L3 10M3 6L-3 10" stroke="#3b0b0b" stroke-width="1"/><rect x="-3.6" y="15" width="7.2" height="3" rx="1" fill="#1c1c1c"/></g>`]
+};
+function hairParts(d){
+ const hc=d.hairC,f=`<path d="M26 38A24 24 0 0 1 74 38Q70 26 50 27Q30 26 26 38Z" fill="${hc}" ${o}/>`;
+ let back='',front='';
+ if(d.hair==='afro')back=`<circle cx="50" cy="30" r="34" fill="${hc}" ${o}/>`;
+ if(d.hair==='long')back=rc(21,22,58,54,18,hc);
+ if(d.hair==='short'||d.hair==='long')front=f;
+ if(d.hair==='bun')front=f+`<circle cx="50" cy="9" r="9" fill="${hc}" ${o}/>`;
+ if(d.hair==='spiky')front=`<path d="M26 36L28 14L38 24L44 8L52 22L60 8L64 24L74 14L74 36Q70 26 50 27Q30 26 26 36Z" fill="${hc}" ${o}/>`;
+ if(d.hair==='mohawk')front=`<path d="M43 17L44 3L48 11L50 1L52 11L56 3L57 17Z" fill="${hc}" ${o}/>`;
+ return [back,front];
+}
+function figure(d){
+ const [back,front]=hairParts(d),c=d.shirtC,sk=d.shirt;
+ let pants='',shirt='',hood='';
+ if(d.pants!=='none')pants=`<g clip-path="url(#bc)"><path d="M0 104H100V${d.pants==='shorts'?126:146}H0Z" fill="${d.pantsC}" ${o2}/></g>`;
+ if(sk!=='none'){
+  const p=(sk==='tee'||sk==='stripes')?'M0 56H100V90H69V106H31V90H0Z':'M0 56H100V107H0Z';
+  let x='';
+  if(sk==='stripes')x=[64,74,84].map(y=>`<rect x="0" y="${y}" width="100" height="4" fill="#fff" opacity=".55"/>`).join('')+'<rect x="31" y="94" width="38" height="4" fill="#fff" opacity=".55"/>';
+  if(sk==='hoodie'){x='<path d="M38 95Q50 90 62 95" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>';hood=`<ellipse cx="50" cy="62" rx="19" ry="8" fill="${c}" ${o2}/>`}
+  if(sk==='suit')x=`<path d="M43 58L50 80L57 58Z" fill="#fff" ${o2}/><path d="M50 68L47 75L50 96L53 75Z" fill="#c62828"/>`;
+  shirt=`<g clip-path="url(#bc)"><path d="${p}" fill="${c}" ${o2}/>${x}</g>`;
+ }
+ const w=WEAP[d.weapon];
+ const wp=w?`<g transform="translate(77 104) ${w[0]}">${w[1]}</g><circle cx="77" cy="104" r="5.5" fill="#fff" ${o2}/>`:'';
+ const arms='<path d="M31 72C27 84 28 98 34 107M69 72C73 84 72 98 66 107" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>';
+ const hat=HATS[d.hat]?HATS[d.hat](d.hatC):'';
+ return `<svg viewBox="-12 -24 124 182" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="bc"><path d="${BODY}"/></clipPath></defs>${back}<path d="${BODY}" fill="#fff"/>${pants}${shirt}<path d="${BODY}" fill="none" ${o}/>${arms}${hood}<circle cx="50" cy="38" r="24" fill="#fff" ${o}/>${front}${hat}<circle cx="38" cy="39" r="2.8" fill="#111"/><circle cx="62" cy="39" r="2.8" fill="#111"/>${wp}</svg>`;
+}
+function renderWall(){
+ const n=dudes.length;
+ $('count').textContent=n+(n===1?' dude':' dudes');
+ $('wall').innerHTML=n?dudes.map(d=>{
+  const lab={gold:'1',silver:'2',bronze:'3',diamond:'✦',marble:'★'}[d.podium]||'';
+  const pod=d.podium==='none'?'':`<div class="pod p-${d.podium}"><span>${lab}</span></div>`;
+  return `<div class="card${d.id===sel?' sel':''}${pod?' hp':''}" data-id="${d.id}"><div class="fig">${figure(d)}</div>${pod}<div class="name n-${d.effect}"></div></div>`;
+ }).join(''):'<p class="empty">The wall is empty.<br>Tap + to add a dude.</p>';
+ $('wall').querySelectorAll('.name').forEach((e,i)=>e.textContent=dudes[i].name||'\u00a0');
+}
+function renderSheet(){
+ const d=cur(),sheet=$('sheet');
+ if(!d){sheet.hidden=true;document.body.classList.remove('open');return}
+ sheet.hidden=false;document.body.classList.add('open');
+ const sx=$('tabs').scrollLeft;
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab${k===tab?' on':''}" data-t="${k}">${l}</button>`).join('');
+ $('tabs').scrollLeft=sx;
+ let h='';
+ if(tab==='name')h=`<input id="nm" maxlength="14" placeholder="Name your dude" autocomplete="off"><button class="del" id="del">${armed?'Tap again to delete':'Delete this dude'}</button>`;
+ else{
+  h='<div class="chips">'+OPT[tab].map(v=>`<button class="chip${d[tab]===v?' on':''}" data-v="${v}">${tab==='effect'?`<span class="n-${v}">${cap(v)}</span>`:cap(v)}</button>`).join('')+'</div>';
+  if(COL.includes(tab)&&d[tab]!=='none')h+='<div class="chips">'+PAL.map(c=>`<button class="sw${d[tab+'C']===c?' on':''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')+'</div>';
+ }
+ $('panel').innerHTML=h;
+ if(tab==='name')$('nm').value=d.name;
+}
+function open(id){
+ sel=id;armed=false;renderWall();renderSheet();
+ setTimeout(()=>{const x=document.querySelector('.card.sel');x&&x.scrollIntoView({block:'start',behavior:'smooth'})},60);
+}
+$('add').onclick=()=>{
+ const d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:'Dude '+(dudes.length+1),hair:'none',hairC:PAL[1],hat:'none',hatC:PAL[3],shirt:'none',shirtC:PAL[6],pants:'none',pantsC:PAL[8],weapon:'none',effect:'plain',podium:'none'};
+ dudes.push(d);tab='name';save();open(d.id);
+};
+$('wall').addEventListener('click',e=>{
+ const c=e.target.closest('.card');
+ if(c)open(c.dataset.id);
+ else if(sel){sel=null;renderWall();renderSheet()}
+});
+$('sheet').addEventListener('input',e=>{
+ if(e.target.id==='nm'){const d=cur();if(d){d.name=e.target.value;save();renderWall()}}
+});
+$('sheet').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=cur();if(!d)return;
+ if(t.dataset.t){tab=t.dataset.t;armed=false;return renderSheet()}
+ if(t.id==='done'){sel=null;armed=false;renderWall();return renderSheet()}
+ if(t.id==='del'){
+  if(!armed){armed=true;renderSheet();setTimeout(()=>{armed=false;if(sel===d.id&&tab==='name')renderSheet()},3000);return}
+  dudes=dudes.filter(x=>x!==d);sel=null;armed=false;save();renderWall();return renderSheet();
+ }
+ if(t.dataset.v!==undefined){d[tab]=t.dataset.v;if(tab==='hat'&&t.dataset.v==='crown')d.hatC=PAL[2]}
+ else if(t.dataset.c)d[tab+'C']=t.dataset.c;
+ else return;
+ save();renderWall();renderSheet();
+});
+renderWall();
+</script>
+</body>
+</html>
